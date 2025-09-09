@@ -1,7 +1,9 @@
 import os
 from classes import *
 
-def cadastro(pets):
+CliSenai = Clinica("Clinica_Senai", "Jundiai")
+
+def cadastro():
     while True:
         os.system("cls")
         print("--TELA DE CADASTRO---")
@@ -14,7 +16,7 @@ def cadastro(pets):
             peso = float(input("Informe o peso do pet: "))
             
             if especie == 1:
-                pets[len(pets) + 1] = Cachorro(nome=nome, raca=raca, cor=cor, peso=peso)
+                CliSenai.cadastroCachorro(nome=nome, raca=raca, cor=cor, peso=peso)
                 print("\nCachorro adicionado com sucesso")
                 while True:
                     opcao = int(input("1 - Adicionar outro pet\n0 - Sair\n--> "))
@@ -24,7 +26,7 @@ def cadastro(pets):
                     break
 
             elif especie == 2:
-                pets[len(pets) + 1] = Gato(nome=nome, raca=raca, cor=cor, peso=peso)
+                CliSenai.cadastroGato(nome=nome, raca=raca, cor=cor, peso=peso)
                 print("\nGato adicionado com sucesso")
                 while True:
                     opcao = int(input("1 - Adicionar outro pet\n0 - Sair\n--> "))
@@ -34,7 +36,7 @@ def cadastro(pets):
                     break
 
             elif especie == 3:
-                pets[len(pets) + 1] = Coelho(nome=nome, raca=raca, cor=cor, peso=peso)
+                CliSenai.cadastroCoelho(nome=nome, raca=raca, cor=cor, peso=peso)
                 print("\nCoelho adicionado com sucesso")
                 while True:
                     opcao = int(input("1 - Adicionar outro pet\n0 - Sair\n--> "))
@@ -56,33 +58,33 @@ def cadastro(pets):
             if tentativa == 0:
                 break
                 
-def listar(pets):
+def listar():
     os.system("cls")
     print("--LISTAR TODOS OS PETS---")
     print("")
     
-    for chave, valor in pets.items():
+    for chave, valor in CliSenai.listar().items():
         print(f"{chave}° - \t{valor.getNome()}\n\t{valor.getRaca()}\n\t{valor.getCor()}\n\t{valor.getPeso()}")
     
     os.system("pause")
 
-def atualizar(pets):
-    listar(pets=pets)
+def atualizar():
+    listar()
 
     alterar = int(input("Informe o pet que deseja alterar\n-->"))
     caracteristica = int(input("Qual caracteristica quer alterar\n1 - Nome\n2 - Raca\n3 - Cor\n4 - Peso\n-->"))
 
     if caracteristica == 1:
         nome = input("Informe o nome do PET\n-->")
-        pets[alterar].setNome(nome)
+        CliSenai.alterarNome(id=alterar, nome=nome)
     elif caracteristica == 2:
         raca = input("Informe o raça do PET\n-->")
-        pets[alterar].setRaca(raca)
+        CliSenai.alterarRaca(id=alterar, raca=raca)
     elif caracteristica == 3:
         cor = input("Informe o cor do PET\n-->")
-        pets[alterar].setCor(cor)
+        CliSenai.alterarCor(id=alterar, cor=cor)
     elif caracteristica == 4:
         peso = input("Informe o peso do PET\n-->")
-        pets[alterar].setPeso(peso)
+        CliSenai.alterarPeso(id=alterar, peso=peso)
 
-    listar(pets=pets)
+    listar()
